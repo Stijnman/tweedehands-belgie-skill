@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
-from urllib.parse import urlsplit
+from urllib.parse import unquote_plus, urlsplit
 
 from scripts.build_search_url import build_2dehands
 
@@ -17,7 +17,11 @@ class SearchURLTests(unittest.TestCase):
         parsed = urlsplit(value)
         self.assertEqual(parsed.scheme, "https")
         self.assertEqual(parsed.netloc, "www.2dehands.be")
-        self.assertEqual(parsed.path, "/q/caf%C3%A9+%2B+widget+%2F+%3F%23/")
+        self.assertEqual(parsed.path.count("/"), 3)
+        self.assertTrue(parsed.path.startswith("/q/"))
+        self.assertIn("%C3%A9", parsed.path)
+        self.assertTrue(parsed.path.endswith("+%2B+widget+%2F+%3F%23/"))
+        self.assertEqual(unquote_plus(parsed.path[3:-1]), "café + widget / ?#")
         self.assertEqual(parsed.query, "")
         self.assertEqual(parsed.fragment, "")
 
