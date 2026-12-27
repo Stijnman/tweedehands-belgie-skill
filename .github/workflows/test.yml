@@ -90,12 +90,12 @@ jobs:
       - name: Validate commit range
         run: python scripts/validate_scan_range.py "$SCAN_BASE" "$SCAN_HEAD"
       - name: Check for hardcoded secrets
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@de08ba546b29b41af0a67d8eb5e2e85f60182a3c # built-in --fail
         with:
           path: ./
           base: ${{ env.SCAN_BASE }}
           head: ${{ env.SCAN_HEAD }}
-          extra_args: --debug --only-verified --fail
+          extra_args: --debug --only-verified
 
   pre-commit:
     name: Pre-commit Hooks
